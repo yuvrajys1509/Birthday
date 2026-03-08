@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - Happy Birthday! ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #fdf2f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* 3D Book Container */
+        .book-container {
+            perspective: 2000px;
+            width: 340px;
+            height: 480px;
+            position: relative;
+        }
+
+        .book {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+
+        .page {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: left;
+            transform-style: preserve-3d;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            background: white;
+            border-radius: 0 15px 15px 0;
+            box-shadow: inset 3px 0 10px rgba(0,0,0,0.05), 5px 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            backface-visibility: hidden;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* Cover styling */
+        .cover {
+            background: #ff4d6d;
+            color: white;
+            z-index: 100;
+            border-radius: 5px 15px 15px 5px;
+            border-left: 10px solid #e63958;
+        }
+
+        /* Initial stacking */
+        #p2 { z-index: 90; }
+        #p3 { z-index: 80; }
+        #p4 { z-index: 70; }
+        #p5 { z-index: 60; }
+
+        /* Flip Class */
+        .flipped {
+            transform: rotateY(-160deg);
+            z-index: 1 !important; /* Move to bottom after flip */
+        }
+
+        /* Animations */
+        @keyframes float-heart {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+
+        .heart-particle {
+            position: fixed;
+            bottom: -20px;
+            animation: float-heart 6s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .paper-texture {
+            background-color: #fff;
+            background-image: radial-gradient(#f3e8e8 1px, transparent 0);
+            background-size: 20px 20px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 400px) {
+            .book-container {
+                width: 300px;
+                height: 420px;
+            }
+        }
+    </style>
+</head>
+<body class="p-4">
+
+    <!-- Floating Hearts -->
+    <div id="particles"></div>
+
+    <div class="book-container">
+        <div class="book" id="book">
+            
+            <!-- PAGE 1: COVER -->
+            <div class="page cover" id="p1" onclick="flipPage(1)">
+                <div class="h-full flex flex-col items-center justify-center border-2 border-white/20 rounded-lg p-4">
+                    <div class="text-6xl mb-6">📖</div>
+                    <h1 class="text-3xl font-bold mb-2 cursive">Our Story</h1>
+                    <div class="w-16 h-1 bg-white/50 rounded-full mb-4"></div>
+                    <p class="text-sm opacity-90 uppercase tracking-widest text-center">A Book Full of My Love😘 , Made just for you ✨</p>
+                    <p class="mt-20 text-xs italic animate-pulse">Tap to open my heart...</p>
+                </div>
+            </div>
+
+            <!-- PAGE 2: MESSAGE -->
+            <div class="page paper-texture" id="p2" onclick="flipPage(2)">
+                <div class="text-pink-500 text-3xl mb-4 cursive">To My Dearest...</div>
+                <div class="text-5xl mb-6">💌</div>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Today is the most beautiful page in the calendar because it's the day you were born.
+                </p>
+                <p class="text-slate-600 leading-relaxed text-sm mt-4">
+                    I made this little storybook to tell you how much I appreciate every moment we spend together.
+                </p>
+                <p class="text-slate-600 leading-relaxed text-sm mt-4">
+                    Having you in my life makes everything feel more beautiful. Your smile, your kindness, and the way you make me feel mean more to me than words can say.😽                               </p>
+
+                <div class="mt-auto text-pink-400 text-xs text-right italic">Turn the page →</div>
+            </div>
+
+            <!-- PAGE 3: COMPLIMENTS -->
+            <div class="page paper-texture" id="p3" onclick="flipPage(3)">
+                <h2 class="text-2xl font-bold text-pink-600 cursive mb-6">You Are...</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 bg-pink-50 p-3 rounded-xl border border-pink-100">
+                        <span class="text-xl">🫣</span>
+                        <span class="text-pink-700 font-semibold text-sm">My bandirya,bubu,cutie</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-pink-50 p-3 rounded-xl border border-pink-100">
+                        <span class="text-xl">🫀</span>
+                        <span class="text-pink-700 font-semibold text-sm">my heart’s favorite person.</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-pink-50 p-3 rounded-xl border border-pink-100">
+                        <span class="text-xl">🌸</span>
+                        <span class="text-pink-700 font-semibold text-sm">my today and all of my tomorrows</span>
+                    </div>
+                   <div class="flex items-center gap-3 bg-pink-50 p-3 rounded-xl border border-pink-100">
+                        <span class="text-xl">💖</span>
+                        <span class="text-pink-700 font-semibold text-sm">the best part of my life.</span>
+                    </div>
+                   <div class="flex items-center gap-3 bg-pink-50 p-3 rounded-xl border border-pink-100">
+                        <span class="text-xl">💞</span>
+                        <span class="text-pink-700 font-semibold text-sm">my best friend and my love</span>
+                    </div>
+
+
+                </div>
+                <div class="mt-auto text-pink-400 text-xs text-right italic">Keep going →</div>
+            </div>
+
+            <!-- PAGE 4: THE CAKE -->
+            <div class="page paper-texture" id="p4" onclick="flipPage(4)">
+                <h2 class="text-2xl font-bold text-pink-600 cursive mb-4 text-center">Make A Wish</h2>
+                <div class="py-10 flex flex-col items-center">
+                    <div id="candle" class="w-2 h-8 bg-pink-200 rounded-full relative">
+                        <div id="flame" class="absolute -top-4 left-0 w-full h-4 bg-yellow-400 rounded-full animate-pulse shadow-lg"></div>
+                    </div>
+                    <div class="w-32 h-16 bg-pink-100 rounded-t-2xl shadow-inner border-b-2 border-pink-200"></div>
+                    <div class="w-40 h-10 bg-pink-200 rounded-lg shadow-sm"></div>
+                </div>
+                <button onclick="blowCandle(event)" id="blow-btn" class="mt-4 bg-pink-500 text-white py-2 px-6 rounded-full font-bold text-sm shadow-md hover:bg-pink-600 transition-all">
+                    Blow the Candle! 🌬️
+                </button>
+                <p id="wish-text" class="hidden mt-4 text-pink-600 font-bold cursive text-xl animate-bounce">Wish Granted! ✨
+
+Your wish will come true 💖</p>
+                 
+                <div class="mt-auto text-pink-400 text-xs text-right italic">Almost there →</div>
+            </div>
+
+            <!-- PAGE 5: THE FINALE -->
+            <div class="page paper-texture" id="p5" onclick="resetBook()">
+                <div class="h-full flex flex-col items-center justify-center text-center">
+                    <div class="text-6xl mb-4 animate-bounce">🥳</div>
+                    <h1 class="text-4xl font-black text-pink-600 cursive mb-2">Happy Birthday my cutie 🎂!</h1>
+                    <p class="text-lg font-bold text-slate-700 mb-6">May your day be filled with smiles 😊, laughter 😄, and all the happiness in the world 🌍💖</p>
+                    <div class="w-full h-px bg-pink-100 mb-6"></div>
+                    <p class="text-xs text-slate-400 italic">Click anywhere to close the book</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Controls Label -->
+    <div class="fixed bottom-6 text-pink-400 text-sm font-medium animate-pulse text-center w-full">
+        Tap the pages to flip
+    </div>
+
+    <script>
+        function flipPage(id) {
+            const page = document.getElementById('p' + id);
+            if (!page.classList.contains('flipped')) {
+                page.classList.add('flipped');
+            }
+        }
+
+        function resetBook() {
+            const pages = document.querySelectorAll('.page');
+            // We reverse the array to close pages in order from back to front
+            const reversedPages = Array.from(pages).reverse();
+            reversedPages.forEach((p, index) => {
+                setTimeout(() => {
+                    p.classList.remove('flipped');
+                }, index * 100);
+            });
+            
+            // Reset Candle
+            setTimeout(() => {
+                document.getElementById('flame').style.opacity = '1';
+                document.getElementById('flame').style.transform = 'scale(1)';
+                document.getElementById('blow-btn').style.display = 'inline-block';
+                document.getElementById('wish-text').classList.add('hidden');
+            }, 500);
+        }
+
+        function blowCandle(e) {
+            e.stopPropagation(); // Stop page from flipping
+            const flame = document.getElementById('flame');
+            flame.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+            flame.style.opacity = '0';
+            flame.style.transform = 'scale(0)';
+            
+            setTimeout(() => {
+                document.getElementById('blow-btn').style.display = 'none';
+                document.getElementById('wish-text').classList.remove('hidden');
+                celebrate();
+            }, 500);
+        }
+
+        function spawnHearts() {
+            const container = document.getElementById('particles');
+            const hearts = ['❤️', '💖', '🌸', '✨', '💕'];
+            
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.className = 'heart-particle';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                h.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                h.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                container.appendChild(h);
+                setTimeout(() => h.remove(), 7000);
+            }, 800);
+        }
+
+        function celebrate() {
+            const colors = ['#ff4d6d', '#ff758f', '#ff8fa3', '#ffb3c1', '#ffffff'];
+            for (let i = 0; i < 50; i++) {
+                const c = document.createElement('div');
+                c.className = 'fixed pointer-events-none z-[200]';
+                c.style.width = '8px';
+                c.style.height = '8px';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.borderRadius = '50%';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.top = '-10px';
+                
+                c.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 2000,
+                    easing: 'ease-out'
+                }).onfinish = () => c.remove();
+                
+                document.body.appendChild(c);
+            }
+        }
+
+        window.onload = spawnHearts;
+    </script>
+</body>
+</html>
